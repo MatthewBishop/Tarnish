@@ -1,13 +1,13 @@
 [server]
 server_name = "Tarnish"
 server_port = 43594
-server_debug = false
-server_cycle_debug = false
+server_debug = true
+server_cycle_debug = true
 parallel_game_engine = false
 website_integration = false
 
 [world]
-type = "LIVE"
+type = "LOCAL"
 
 [services]
 highscores_enabled = false

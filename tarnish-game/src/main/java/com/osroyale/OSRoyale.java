@@ -119,9 +119,9 @@ public final class OSRoyale {
         startupService.submit(ItemActionRepository::declare);
         startupService.submit(ClueScrollPlugin::declare);
         startupService.submit(MysteryBox::load);
-        startupService.submit(Discord::start);
+//        startupService.submit(Discord::start);
         startupService.submit(GameSaver::load);
-        DiscordPlugin.startUp();
+//        DiscordPlugin.startUp();
         startupService.submit(PreloadRepository::declare);
         startupService.submit(TradingPost::loadAllListings);
         startupService.submit(TradingPost::loadItemHistory);
