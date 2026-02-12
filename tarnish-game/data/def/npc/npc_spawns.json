@@ -1,5 +1,15 @@
 [
   {
+    "id": 11778,
+    "radius": "3",
+    "facing": "EAST",
+    "position": {
+      "x": 3088,
+      "y": 3500,
+      "height": 0
+    }
+  },
+  {
     "id": 1671,
     "radius": "3",
     "facing": "EAST",
