@@ -15,6 +15,7 @@ import com.osroyale.login.impl.MainScreen;
 import com.osroyale.profile.Profile;
 import com.osroyale.profile.ProfileManager;
 import com.osroyale.textures.TextureProvider;
+import dev.advo.CacheShim;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.*;
 import net.runelite.api.clan.ClanChannel;
@@ -7450,7 +7451,9 @@ public class Client extends GameEngine implements SwiftFUP, FileStore, AutoProce
                 }
 
                 case 1: {
-                    Frame.loadFrames(fileID, buffer);
+//                    System.out.println(Arrays.toString(buffer));
+//                    System.out.println(Arrays.toString(CacheShim.getFrameData(fileID)));
+//                    Frame.loadFrames(fileID, buffer);
                     break;
                 }
 
@@ -12743,8 +12746,7 @@ public class Client extends GameEngine implements SwiftFUP, FileStore, AutoProce
             textureProvider.setBrightness(0.80000000000000004D);
             Rasterizer3D.setTextureLoader(textureProvider); // L: 1948
 
-            Animation.unpackConfig(configArchive);
-            FrameBase.loadFrameBases(configArchive);
+            CacheShim.load();
 
             ObjectDefinition.unpackConfig(configArchive);
             FloorDefinition.init(configArchive);

@@ -81,7 +81,7 @@ dependencies {
     implementation(files("libs/SwiftFUP-client-1.9.1.jar"))
     implementation(files("libs/allatori-annotations.jar"))
     implementation("it.unimi.dsi:fastutil:8.5.12")
-    implementation("com.displee:rs-cache-library:6.9")
+    implementation("com.displee:rs-cache-library:8.0.1")
 
     val netty = "4.1.96.Final"
     implementation("io.netty:netty-handler:$netty")

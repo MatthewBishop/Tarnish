@@ -11,7 +11,7 @@ public final class FrameBase {
 
     public final ABW abw;
 
-    FrameBase(final int id, final Buffer in) {
+    public FrameBase(final int id, final Buffer in) {
         this.id = id;
 
         final int length = this.length = in.readUnsignedByte();
@@ -68,21 +68,5 @@ public final class FrameBase {
     }
 
     public static final FrameBase[] frameBases = new FrameBase[4000];
-
-    public static void loadFrameBases(final StreamLoader streamLoader) {
-        final Buffer stream = new Buffer(streamLoader.getFile("framebases.dat"));
-
-        final int count = stream.readUnsignedShort();
-        for (int i = 0; i < count; i++) {
-            final int fileId = stream.readUnsignedShort();
-            final int fileSize = stream.readUnsignedShort();
-
-            final byte[] fileData = stream.readBytes(fileSize);
-            final Buffer fileBuffer = new Buffer(fileData);
-
-            frameBases[fileId] = new FrameBase(fileId, fileBuffer);
-        }
-        System.err.println("framebases count " + count + " loaded!");
-    }
 
 }

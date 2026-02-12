@@ -1,16 +1,16 @@
 package com.osroyale.skeletal;
 
 import com.osroyale.Buffer;
-import com.osroyale.Frame;
 import com.osroyale.FrameBase;
 import com.osroyale.datastructure.DualNode;
 import com.osroyale.datastructure.EvictingDualNodeHashTable;
 import com.osroyale.math.Matrix4f;
 import com.osroyale.math.Quaternionf;
+import dev.advo.CacheShim;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import it.unimi.dsi.fastutil.ints.IntSet;
 
-public final class SkeletalFrame extends DualNode implements Frame {
+public final class SkeletalFrame extends DualNode {
 
     public TO[][] tt = null;
     public TO[][] vt = null;
@@ -39,7 +39,7 @@ public final class SkeletalFrame extends DualNode implements Frame {
     }
 
     public static SkeletalFrame getSkeletalFrame(final int skeletalId) {
-        return (SkeletalFrame) Frame.getFrame(skeletalId);
+        return (SkeletalFrame) CacheShim.getSkeletalFrame(skeletalId);
     }
 
     public static final IntSet skeletalFrameIds = new IntOpenHashSet();
@@ -186,14 +186,7 @@ public final class SkeletalFrame extends DualNode implements Frame {
         sm.r();
     }
 
-    @Override
     public FrameBase getFrameBase() {
         return frameBase;
     }
-
-    @Override
-    public boolean hasAlphaTransform() {
-        return false;
-    }
-
 }

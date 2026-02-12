@@ -8,65 +8,14 @@ import java.util.Arrays;
 
 public final class Animation {
 
-    static void unpackConfig(final StreamLoader streamLoader) {
-        final Buffer stream = new Buffer(streamLoader.getFile("seq.dat"));
-
-        final int highestFileId = stream.readUnsignedShort();
-        System.err.println("HIGHEST ANIM IS " + highestFileId);
-
-        Animation[] animations = Animation.animations;
-        if (animations == null || animations.length < highestFileId + 1) {
-            animations = Animation.animations = new Animation[highestFileId + 1];
-        }
-
-        for (int i = 0; i < highestFileId; i++) {
-            try {
-                final int id = stream.readUnsignedShort();
-                //System.err.println("decoded " + id);
-                if (id == -1 || id == 65535 || id >= 32767) {
-                    System.err.println("skip " + id + " (i=" + i + ")");
-                    continue;
-                }
-
-                final int animLength = stream.readUnsignedShort();
-                final byte[] animData = new byte[animLength];
-                System.arraycopy(stream.array, stream.position, animData, 0, animLength);
-                stream.position += animLength;
-
-                Animation animation = animations[id];
-                if (animation == null) {
-                    animation = animations[id] = new Animation(id);
-                }
-
-                //System.err.println("(" + i + ") decoded " + id + " with length " + animLength);
-
-                animation.decode(new Buffer(animData));
-
-                if (id >= highestFileId) {
-                    //System.err.println("BREAK AT " + id + " (i=" + i + ")");
-                    break;
-                }
-            } catch (final Exception e) {
-                throw new RuntimeException("Failed at " + i, e);
-            }
-        }
-    }
-
     public int duration(int i) {
         int j = frameDelays[i];
-        if (j == 0) {
-            final Frame frame = Frame.getFrame(primaryFrameIds[i]);
-            if (frame instanceof NormalFrame) {
-                final NormalFrame normalFrame = (NormalFrame) frame;
-                j = frameDelays[i] = normalFrame.defaultFrameDelay;
-            }
-        }
         if (j == 0)
             j = 1;
         return j;
     }
 
-    private void decode(final Buffer buffer) {
+    public void decode(final Buffer buffer) {
         int lastOpcode = -1;
         while (true) {
             final int opcode = buffer.readUnsignedByte();
@@ -131,28 +80,26 @@ public final class Animation {
                     buffer.readUnsignedShort();
                 }
             } else if (opcode == 13) {
-                int len = buffer.readUnsignedByte();
-                for (int i = 0; i < len; i++) {
-                    buffer.readUnsignedTriByte();
-                }
-            } else if (opcode == 14) {
                 final int skeletalId = this.skeletalFrameId = buffer.readInt();
                 if (SkeletalFrame.skeletalFrameIds.add(skeletalId)) {
                     /*System.err.println("(anim " + id + ") has skeletal frame "
                             + skeletalId + " (" + (skeletalId >>> 16) + ":" + (skeletalId & 0xFFFF) + ")");*/
                 }
-            } else if (opcode == 15) {
+            } else if (opcode == 14) {
                 // sound related
                 int len = buffer.readUnsignedShort();
 
                 for (int index = 0; index < len; ++index) {
                     buffer.readUnsignedShort();
                     buffer.readUnsignedTriByte();
+                    buffer.readUnsignedTriByte();
                 }
-            } else if (opcode == 16) {
+            } else if (opcode == 15) {
                 this.rangeBegin = buffer.readUnsignedShort();
                 this.rangeEnd = buffer.readUnsignedShort();
                 this.skeletalLength = rangeEnd - rangeBegin;
+            } else if(opcode == 16) {
+                buffer.readUnsignedByte();
             } else if (opcode == 17) {
                 final boolean[] booleanMasks = this.booleanMasks;
                 int len = buffer.readUnsignedByte();
@@ -186,7 +133,7 @@ public final class Animation {
     }
 
 
-    private Animation(final int id) {
+    public Animation(final int id) {
         this.id = id;
         frameStep = -1;
         allowsRotation = false;
@@ -199,7 +146,7 @@ public final class Animation {
         type = 1;
     }
 
-    static Animation[] animations;
+    public static Animation[] animations;
 
     public int frameCount;
     public int[] primaryFrameIds;

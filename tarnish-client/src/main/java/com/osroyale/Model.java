@@ -7,6 +7,7 @@ import com.osroyale.skeletal.AB;
 import com.osroyale.skeletal.ABW;
 import com.osroyale.skeletal.SkeletalFrame;
 import com.osroyale.skeletal.TO;
+import dev.advo.CacheShim;
 import net.runelite.api.Perspective;
 import net.runelite.api.hooks.DrawCallbacks;
 import net.runelite.api.model.Jarvis;
@@ -1280,7 +1281,7 @@ public class Model extends Renderable implements RSModel {
 		if (frameId == -1)
 			return;
 
-		NormalFrame frame = (NormalFrame) Frame.getFrame(frameId);
+		NormalFrame frame = (NormalFrame) CacheShim.getFrame(frameId);
 		if (frame == null)
 			return;
 
@@ -1307,10 +1308,10 @@ public class Model extends Renderable implements RSModel {
 			applyTransform(k);
 			return;
 		}
-		NormalFrame class36 = (NormalFrame) Frame.getFrame(k);
+		NormalFrame class36 = (NormalFrame) CacheShim.getFrame(k);
 		if (class36 == null)
 			return;
-		NormalFrame class36_1 = (NormalFrame) Frame.getFrame(j);
+		NormalFrame class36_1 = (NormalFrame) CacheShim.getFrame(j);
 		if (class36_1 == null) {
 			applyTransform(k);
 			return;
@@ -1494,7 +1495,7 @@ public class Model extends Renderable implements RSModel {
 			return;
 		if (id == -1)
 			return;
-		NormalFrame animationFrame = (NormalFrame) Frame.getFrame(id);
+		NormalFrame animationFrame = (NormalFrame) CacheShim.getFrame(id);
 		if (animationFrame == null)
 			return;
 		FrameBase skin = animationFrame.getFrameBase();
@@ -1511,7 +1512,7 @@ public class Model extends Renderable implements RSModel {
 	public void interpolateFrames(int frame, int nextFrame, int end, int cycle) {
 
 		if ((groupedVertexLabels != null && frame != -1)) {
-			NormalFrame currentAnimation = (NormalFrame) Frame.getFrame(frame);
+			NormalFrame currentAnimation = (NormalFrame) CacheShim.getFrame(frame);
 			if (currentAnimation == null)
 				return;
 			FrameBase currentList = currentAnimation.getFrameBase();
@@ -1521,7 +1522,7 @@ public class Model extends Renderable implements RSModel {
 			NormalFrame nextAnimation = null;
 			FrameBase nextList = null;
 			if (nextFrame != -1) {
-				nextAnimation = (NormalFrame) Frame.getFrame(nextFrame);
+				nextAnimation = (NormalFrame) CacheShim.getFrame(nextFrame);
 				if (nextAnimation == null || nextAnimation.getFrameBase() == null)
 					return;
 				FrameBase nextSkin = nextAnimation.getFrameBase();
@@ -1621,11 +1622,11 @@ public class Model extends Renderable implements RSModel {
 			interpolate(current);
 			return;
 		}
-		NormalFrame anim = (NormalFrame) Frame.getFrame(current);
+		NormalFrame anim = (NormalFrame) CacheShim.getFrame(current);
 		if (anim == null)
 			return;
 
-		NormalFrame skin = (NormalFrame) Frame.getFrame(idle);
+		NormalFrame skin = (NormalFrame) CacheShim.getFrame(idle);
 		if (skin == null) {
 			interpolate(current);
 			return;

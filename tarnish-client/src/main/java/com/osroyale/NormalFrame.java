@@ -1,6 +1,6 @@
 package com.osroyale;
 
-public final class NormalFrame implements Frame {
+public final class NormalFrame {
 
     public NormalFrame(final int groupId, final byte[] bytes) {
         final Buffer in = new Buffer(bytes);
@@ -87,16 +87,9 @@ public final class NormalFrame implements Frame {
     int[] translatorY;
     int[] translatorZ;
 
-    private boolean hasAlphaTransform;
+    public boolean hasAlphaTransform;
 
-    @Override
     public FrameBase getFrameBase() {
         return frameBase;
     }
-
-    @Override
-    public boolean hasAlphaTransform() {
-        return hasAlphaTransform;
-    }
-
 }
